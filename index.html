@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#100d2b" />
+<title>Hey Princess ✨ — A Little Christmas Magic</title>
+<style>
+  :root { color-scheme: dark; --gold:#ffe9a6; --pink:#f4c8ff; --night:#100d2b; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100svh; overflow:hidden; color:#fff8e9;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(ellipse at 50% 42%, #44316f 0%, #211b4a 35%, #100d2b 75%, #080719 100%);
+    display:grid; place-items:center; isolation:isolate;
+  }
+  body::before, body::after { content:""; position:fixed; inset:-20%; pointer-events:none; z-index:-1; }
+  body::before { background:radial-gradient(circle at 18% 25%, #f3c8ff20, transparent 25%), radial-gradient(circle at 82% 72%, #ffe9a61c, transparent 28%); filter:blur(18px); }
+  body::after { opacity:.45; background-image:radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 76% 21%,#ffe9a6 98%,transparent),radial-gradient(1px 1px at 43% 79%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 55%,#fff 98%,transparent),radial-gradient(2px 2px at 24% 68%,#f4c8ff 98%,transparent),radial-gradient(1px 1px at 61% 43%,#fff 98%,transparent); background-size:320px 280px; animation: drift 30s linear infinite; }
+  @keyframes drift { to { transform:translate3d(35px,-25px,0); } }
+  .scene { width:min(92vw,620px); text-align:center; padding:38px 20px 34px; position:relative; }
+  .eyebrow { font-size:clamp(12px,2.8vw,14px); letter-spacing:.28em; text-transform:uppercase; color:#f7dca8; opacity:.9; }
+  h1 { margin:15px 0 8px; font-size:clamp(34px,8vw,58px); font-weight:normal; letter-spacing:.015em; text-shadow:0 0 22px #f6d9ff70; }
+  .subtitle { margin:0 auto 27px; max-width:420px; color:#e9ddf6; font-size:clamp(15px,3.6vw,18px); line-height:1.65; }
+  .star-wrap { width:clamp(190px,54vw,270px); aspect-ratio:1; margin:0 auto 23px; display:grid; place-items:center; position:relative; }
+  .halo { position:absolute; width:78%; height:78%; border-radius:50%; background:#ffe7a6; filter:blur(45px); opacity:.13; transition:opacity .8s, transform .8s; }
+  .star { width:65%; height:65%; overflow:visible; position:relative; filter:drop-shadow(0 0 13px #ffe9a6aa); transition:filter .8s, transform .8s; animation: float 4.5s ease-in-out infinite; }
+  .star path { fill:url(#starGold); stroke:#fff1c9; stroke-width:1.1; }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+  .off .halo { opacity:0; transform:scale(.55); }
+  .off .star { filter:drop-shadow(0 0 2px #b5a9c5); }
+  .off .star path { fill:#77718f; stroke:#b9b0cc; }
+  .status { min-height:27px; margin:0 0 17px; color:#ffe9b5; font-size:17px; letter-spacing:.04em; }
+  .toggle { appearance:none; border:1px solid #ffe7b9a8; border-radius:999px; padding:15px 30px; min-width:220px; color:#2a1b43; background:linear-gradient(135deg,#fff0c7,#eac4ff); font: bold 15px Georgia,serif; letter-spacing:.07em; cursor:pointer; box-shadow:0 0 24px #f4d8ff35, inset 0 1px #fff; transition:transform .2s,box-shadow .2s; }
+  .toggle:hover { transform:translateY(-2px); box-shadow:0 0 32px #ffe9a680; }
+  .toggle:active { transform:translateY(1px) scale(.99); }
+  .hint { margin:17px 0 0; color:#c9bddc; font:12px/1.6 Arial,sans-serif; letter-spacing:.03em; }
+  .bottom { margin-top:35px; color:#d7c7e7; opacity:.8; font-size:13px; font-style:italic; }
+  .sparkle { position:fixed; color:#ffe9b5; pointer-events:none; animation: twinkle 3s ease-in-out infinite; opacity:.7; }
+  .s1{top:17%;left:12%;font-size:19px}.s2{top:24%;right:13%;font-size:14px;animation-delay:1s}.s3{bottom:20%;left:17%;font-size:13px;animation-delay:1.7s}.s4{bottom:17%;right:15%;font-size:20px;animation-delay:.5s}
+  @keyframes twinkle { 0%,100%{opacity:.2;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+  <span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span><span class="sparkle s4">✦</span>
+  <main class="scene" id="scene">
+    <div class="eyebrow">A tiny piece of Christmas magic</div>
+    <h1>Hey Princess 👀</h1>
+    <p class="subtitle">A little star is waiting just for you.<br>Whenever you wish, let your Christmas magic shine.</p>
+    <div class="star-wrap" aria-label="Decorative Christmas star">
+      <div class="halo"></div>
+      <svg class="star" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".48" stop-color="#ffe18a"/><stop offset="1" stop-color="#e9a94e"/></linearGradient></defs>
+        <path d="M100 8 L121 72 L189 73 L134 113 L154 179 L100 139 L46 179 L66 113 L11 73 L79 72 Z" />
+      </svg>
+    </div>
+    <p class="status" id="status" aria-live="polite">Your little star is glowing ✨</p>
+    <button class="toggle" id="toggle" type="button">Let the Magic Shine</button>
+    <p class="hint">The magic stays just as you leave it — until you change it again.</p>
+    <div class="bottom">Made with a little stardust, just for you ♡</div>
+  </main>
+<script>
+  const scene = document.getElementById('scene');
+  const statusText = document.getElementById('status');
+  const toggle = document.getElementById('toggle');
+  const STORAGE_KEY = 'princess-christmas-star-on';
+  let isOn = localStorage.getItem(STORAGE_KEY);
+  // First visit starts with the star ON. The chosen state is saved on this device.
+  isOn = isOn === null ? true : isOn === 'true';
+  function render() {
+    scene.classList.toggle('off', !isOn);
+    statusText.textContent = isOn ? 'Your little star is glowing ✨' : 'The star is resting under a moonlit spell 🌙';
+    toggle.textContent = isOn ? 'Let the Magic Rest' : 'Awaken the Starlight';
+    toggle.setAttribute('aria-pressed', String(isOn));
+  }
+  toggle.addEventListener('click', () => {
+    isOn = !isOn;
+    localStorage.setItem(STORAGE_KEY, String(isOn));
+    render();
+  });
+  render();
+</script>
+</body>
+</html>
